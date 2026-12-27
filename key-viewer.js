@@ -66,10 +66,14 @@
       return { points: rotated, shade, depth: rotated.reduce((sum, point) => sum + point[2], 0) / rotated.length };
     }).sort((a, b) => a.depth - b.depth);
     for (const { points, shade } of ordered) {
-      const [a, b, c] = points;
-      const u = b.map((value, index) => value - a[index]);
-      const v = c.map((value, index) => value - a[index]);
-      const normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const normal = [0, 0, 0];
+      for (let i = 0; i < points.length; i++) {
+        const [ax, ay, az] = points[i];
+        const [bx, by, bz] = points[(i + 1) % points.length];
+        normal[0] += ay * bz - az * by;
+        normal[1] += az * bx - ax * bz;
+        normal[2] += ax * by - ay * bx;
+      }
       if (normal[2] < 0) continue;
       const lit = (-normal[0] * .32 + normal[1] * .5 + normal[2] * .62) / (Math.hypot(...normal) || 1);
       const gray = Math.max(38, Math.min(246, Math.round(shade + 55 * lit)));
@@ -126,7 +130,7 @@
   });
 
   canvas.hidden = false;
-  document.querySelector("#key-fallback").hidden = true;
+  document.querySelector("#key-fallback").setAttribute("hidden", "");
   document.querySelector("#key-tools").hidden = false;
   new ResizeObserver(requestDraw).observe(canvas);
   requestDraw();
