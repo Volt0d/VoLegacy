@@ -1,0 +1,9 @@
+bin/
+obj/
+build/
+dist/
+*.zip
+plugin/VoLegacy.dll
+__pycache__/
+.vs/
+.idea/

@@ -1,0 +1,6 @@
+{
+  "id": "volt0d.vomod-menu",
+  "name": "VoMod Menu",
+  "version": "1.2.0",
+  "entryAssembly": "lib/VoModMenu.dll"
+}

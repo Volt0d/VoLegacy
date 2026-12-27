@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="VoLegacy is a local mod loader and sandbox for Granny Legacy. Browse real item previews, manage .legm packages, and control your session.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
+  <script src="key-viewer.js" defer></script>
+  <title>VoLegacy — Granny Legacy Modding</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="pointer-trail" aria-hidden="true"></canvas>
+  <header class="shell masthead">
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="32"> VoLegacy</a>
+    <nav aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a class="source-link" href="https://github.com/Volt0d/VoLegacy">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="title">
+      <div class="symbols" aria-hidden="true">
+        <span>⌘</span><span>⌖</span><span>⟡</span><span>↳</span>
+        <span>⊹</span><span>×</span><span>◌</span><span>∴</span>
+      </div>
+      <div class="intro">
+        <p class="eyebrow"><span class="dot"></span> Windows · Granny Legacy 1.9.2</p>
+        <h1 id="title">Tools for<br>the dark<span>.</span></h1>
+        <p class="summary">An in-game mod manager and a local sandbox for Granny Legacy. Preview items rendered from the game, tune your session, and manage mods without leaving the game.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/Volt0d/VoLegacy/releases/latest/download/VoLegacy-Setup.exe">Download for Windows <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/Volt0d/VoLegacy/tree/main/Mod">Browse mods <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="micro">BepInEx 6 / Unity IL2CPP / .legm packages</p>
+      </div>
+      <figure class="diagram">
+        <div class="window-bar"><span><i></i><i></i><i></i></span><span>VOMOD MENU</span><span>01</span></div>
+        <div class="window-body">
+          <div class="window-label"><span>ITEM CATALOG</span><span>03 / 57</span></div>
+          <div class="specimen">
+            <svg id="key-fallback" viewBox="0 0 240 168" role="img" aria-label="Illustration of a rendered key">
+              <defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" fill="none" stroke="#242424"/></pattern></defs>
+              <rect width="240" height="168" fill="url(#grid)"/>
+              <path d="M23 42V25h17m160 0h17v17m0 84v17h-17m-160 0H23v-17" fill="none" stroke="#737373"/>
+              <circle cx="120" cy="84" r="51" fill="none" stroke="#343434" stroke-dasharray="3 6"/>
+              <path d="m71 54 10-10 17 1 12 12 1 16 57 56 8-8-6-6 8-8-7-7-8 8-6-6 5-5-35-35-1-17-16-17-23-1-15 15z" fill="#aaa" stroke="#f1f1f1" stroke-width="2" transform="translate(0 12)"/>
+              <circle cx="98" cy="66" r="9" fill="#151515" stroke="#e1e1e1"/>
+              <path d="M120 73v22m-11-11h22" stroke="#fff" opacity=".36"/>
+              <text x="30" y="136" fill="#888" font-size="9">FIG.01</text>
+            </svg>
+            <canvas id="key-model" hidden tabindex="0" role="img" aria-label="Interactive 3D key illustration" aria-describedby="key-controls"></canvas>
+          </div>
+          <div id="key-tools" class="viewer-tools" hidden>
+            <span id="key-controls">Drag or use the arrow keys</span>
+            <button id="key-reset" type="button">Reset view</button>
+          </div>
+          <div class="item-caption"><strong>Weapon Key</strong><kbd>Insert</kbd></div>
+          <div class="window-footer"><span>Interactive model</span><span class="dot"></span></div>
+        </div>
+        <figcaption>01 / The VoMod Menu item catalog, illustrated.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section shell" id="features" aria-labelledby="features-heading">
+      <p class="eyebrow"><span>01</span> / FEATURES</p>
+      <h2 id="features-heading">Run it your way.</h2>
+      <div class="feature-grid">
+        <article><span class="feature-icon" aria-hidden="true">⌖</span><h3>Real item previews</h3><p>Inspect monochrome renders of the actual game models. Filter the catalog, save favorites, and choose spawn quantity and distance.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">⟡</span><h3>Session controls</h3><p>Adjust game speed, field of view, and fill light. Configure local ESP and remove items spawned by the menu.</p></article>
+        <article><span class="feature-icon" aria-hidden="true">⌘</span><h3>In-game mod manager</h3><p>Install, enable, remove, and reorder .legm packages from VoMods. Your load order applies at the next game launch.</p></article>
+      </div>
+    </section>
+
+    <section class="section shell install" id="install" aria-labelledby="install-heading">
+      <div>
+        <p class="eyebrow"><span>02</span> / INSTALL</p>
+        <h2 id="install-heading">From ZIP<br>to <kbd>Insert</kbd>.</h2>
+        <a class="button primary" href="https://github.com/Volt0d/VoLegacy/releases/latest/download/VoLegacy-Setup.exe">Get VoLegacy <span aria-hidden="true">↓</span></a>
+      </div>
+      <ol>
+        <li><span>01</span><div><h3>Download VoLegacy Setup</h3><p>Run <code>VoLegacy-Setup.exe</code> and select your existing Granny Legacy game folder. The setup includes VoLegacy and VoMod Menu.</p></div></li>
+        <li><span>02</span><div><h3>Launch Granny Legacy</h3><p>If BepInEx is missing, the setup can download the official build with your permission. The first launch may take longer while it generates interoperability assemblies.</p></div></li>
+        <li><span>03</span><div><h3>Open VoMod Menu</h3><p>Start a run. Open the sandbox with <kbd>Insert</kbd>, close it with <kbd>Esc</kbd>, and manage installed mods from <strong>VoMods</strong>.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="26" height="26"> VoLegacy</a>
+    <p>Unofficial tools for Granny Legacy.</p>
+    <a href="https://github.com/Volt0d/VoLegacy">Source &amp; official downloads <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
